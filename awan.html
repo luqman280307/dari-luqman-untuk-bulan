@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>...</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      background: black;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    .text {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .back {
+      position: absolute;
+      bottom: 20px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="text">cukup tau</div>
+
+<button class="back" onclick="balik()">Kembali</button>
+
+<script>
+function balik(){
+  window.location.href = "4.html";
+}
+</script>
+
+</body>
+</html>

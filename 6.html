@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Penutup 🌙</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      font-family: 'Poppins', sans-serif;
+      color: white;
+
+      background: linear-gradient(
+        to bottom,
+        #0f2027,
+        #1b2f3a,
+        #203a43,
+        #2c5364
+      );
+    }
+
+    /* 🌙 bulan */
+    .moon {
+      position: absolute;
+      top: 60px;
+      right: 80px;
+      width: 90px;
+      height: 90px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 40px white;
+    }
+
+    /* ⭐ bintang */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.5);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      max-width: 300px;
+    }
+
+    h1 {
+      font-family: 'Comic Neue', cursive;
+      font-size: 20px;
+      line-height: 1.6;
+      min-height: 100px;
+    }
+
+    /* cursor */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background: white;
+      margin-left: 3px;
+      animation: blink 1s infinite;
+    }
+
+    /* TAMAT */
+    .tamat {
+      margin-top: 15px;
+      font-size: 28px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: 0.6s;
+    }
+
+    .tamat.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 🐉 Nailong */
+    .nailong {
+      width: 140px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.6s;
+      border-radius: 15px;
+    }
+
+    .nailong.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="card">
+  <h1 id="text"></h1><span class="cursor"></span>
+
+  <div class="tamat" id="tamat">TAMAT</div>
+
+  <!-- 🐉 GAMBAR LOKAL -->
+  <img src="nailong.jpeg" id="nailong" class="nailong">
+</div>
+
+<script>
+const kalimat = 
+"sekian dari luqman buat bulan🌙\nsemoga suka😆\n\nbabaii..";
+
+let i = 0;
+
+function ketik() {
+  if (i < kalimat.length) {
+    document.getElementById("text").innerHTML += 
+      kalimat.charAt(i) === "\n" ? "<br>" : kalimat.charAt(i);
+    i++;
+    setTimeout(ketik, 40);
+  } else {
+
+    setTimeout(() => {
+      document.getElementById("tamat").classList.add("show");
+    }, 500);
+
+    setTimeout(() => {
+      document.getElementById("nailong").classList.add("show");
+    }, 1000);
+  }
+}
+
+ketik();
+
+// ⭐ bintang
+function buatBintang() {
+  const star = document.createElement("div");
+  star.classList.add("star");
+
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(star);
+
+  setTimeout(() => star.remove(), 2000);
+}
+setInterval(buatBintang, 200);
+</script>
+
+</body>
+</html>
